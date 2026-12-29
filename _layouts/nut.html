@@ -18,7 +18,7 @@
   <header class="above">
     <h1 lang="en"><span class="face" aria-hidden="true">( /4o4)/</span> <span class="title">{{ page.title }}</span></h1>
     <p class="owner" lang="en">MICHICOM's works</p>
-    <div class="found cracks"><div class="acorn">{% include nut.svg icon="https://avatars.githubusercontent.com/u/105633378?v=4&amp;s=200" %}</div></div>
+    <div class="found cracks"><a class="acorn" href="https://github.com/MICHICOM" aria-label="MICHICOM (GitHub)">{% include nut.svg icon="https://avatars.githubusercontent.com/u/105633378?v=4&amp;s=200" %}</a></div>
   </header>
 
   <main class="below">
@@ -27,7 +27,7 @@
     <ul>
       {% for project in site.data.projects %}
       <li{% if project.icon %} class="cracks"{% endif %}>
-        <div class="acorn">{% if project.icon %}{% include nut.svg icon=project.icon %}{% else %}{% include acorn.svg %}{% endif %}</div>
+        <a class="acorn" href="{{ project.url }}" tabindex="-1" aria-hidden="true">{% if project.icon %}{% include nut.svg icon=project.icon %}{% else %}{% include acorn.svg %}{% endif %}</a>
         <div>
           <h3><a href="{{ project.url }}">{{ project.name }}</a></h3>
           <p>{{ project.ja }}</p>
@@ -51,13 +51,21 @@
   </main>
 
   <script>
-    // Touch screens can't point at a nut, so tapping one cracks and closes it
-    document.querySelectorAll('.cracks .acorn').forEach((nut) => {
-      nut.addEventListener('click', (event) => {
+    // Touch screens can't point at a nut, so tapping one cracks it before following its link
+    const nuts = document.querySelectorAll('.cracks');
+    nuts.forEach((nut) => {
+      const link = nut.querySelector('a.acorn');
+      link.addEventListener('click', (event) => {
         const mouse = event.pointerType ? event.pointerType === 'mouse' : matchMedia('(hover: hover)').matches;
-        if (!mouse) nut.closest('.cracks').classList.toggle('open');
+        if (mouse || event.ctrlKey || event.metaKey || event.shiftKey) return;
+        event.preventDefault();
+        if (nut.classList.contains('open')) return;
+        nut.classList.add('open');
+        setTimeout(() => { location.href = link.href; }, 600);
       });
     });
+    // Closed again when coming back
+    addEventListener('pageshow', () => nuts.forEach((nut) => nut.classList.remove('open')));
   </script>
 </body>
 </html>

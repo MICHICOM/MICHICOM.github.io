@@ -49,6 +49,11 @@ body {
 }
 
 /* Acorns */
+a.acorn {
+  display: block;
+  align-self: start;
+}
+
 .acorn svg {
   display: block;
   width: 100%;
