@@ -128,6 +128,43 @@ body {
 .below li:nth-child(odd) .acorn svg { transform: rotate(-16deg); }
 .below li:nth-child(even) .acorn svg { transform: rotate(14deg); }
 
+/* Pointing at a project cracks its nut, and the project's icon looks out */
+.cracks .acorn svg,
+.cracks .acorn svg * {
+  pointer-events: none; /* the moving pieces don't change what is pointed at */
+  transition: transform 0.35s cubic-bezier(0.3, 1.4, 0.5, 1);
+}
+
+.cracks .acorn-body {
+  stroke: #c98540; /* hides the seam while closed */
+  stroke-width: 0.8;
+  stroke-linejoin: round;
+}
+
+.kernel {
+  transform: translateY(16px) scale(0.3);
+  transform-origin: 32px 31px;
+}
+
+.kernel image {
+  clip-path: inset(0 round 22%);
+}
+
+.shell-left,
+.shell-right {
+  transform-origin: 32px 74px;
+}
+
+.shell-cap {
+  transform-origin: 32px 25px;
+}
+
+.below .cracks:is(:hover, :has(:focus-visible)) .acorn svg { transform: scale(1.15); }
+.cracks:is(:hover, :has(:focus-visible)) .kernel { transform: translateY(-3px); }
+.cracks:is(:hover, :has(:focus-visible)) .shell-left { transform: rotate(-38deg); }
+.cracks:is(:hover, :has(:focus-visible)) .shell-right { transform: rotate(38deg); }
+.cracks:is(:hover, :has(:focus-visible)) .shell-cap { transform: translate(5px, -30px) rotate(14deg); }
+
 .below h3 {
   font-size: 1.5rem;
   line-height: 1.35;
@@ -178,6 +215,8 @@ a:focus-visible {
 
 @media (prefers-reduced-motion: reduce) {
   .found { animation: none; }
+  .cracks .acorn svg,
+  .cracks .acorn svg * { transition: none; }
 }
 
 /* Missing pages (404.html) */

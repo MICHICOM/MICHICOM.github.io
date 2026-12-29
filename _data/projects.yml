@@ -1,7 +1,9 @@
 # トップページに「木の実」として並ぶ作品。上から順に表示します。
-# 追加するときは、下のかたまりをコピーして書き換えてください（source は省略できます）。
+# 追加するときは、下のかたまりをコピーして書き換えてください（icon と source は省略できます）。
+# icon は、欄にカーソルを合わせて木の実が割れたときに出る画像です。省略すると割れません。
 - name: SuguAnki
   url: https://michicom.github.io/SuguAnki/
+  icon: https://michicom.github.io/SuguAnki/icons/icon-192.png
   ja: 単語を入れるだけで、AIが意味・コアイメージ・語源・例文の入った単語カードを作るアプリ。そのまま復習もできます。
   en: Create vocabulary cards with AI and review them. For iPhone, iPad, Android, and Windows.
   source: https://github.com/MICHICOM/SuguAnki

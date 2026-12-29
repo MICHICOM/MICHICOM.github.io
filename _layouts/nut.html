@@ -26,8 +26,8 @@
     <h2>見つかった木の実 <span lang="en">Nuts found so far</span></h2>
     <ul>
       {% for project in site.data.projects %}
-      <li>
-        <div class="acorn">{% include acorn.svg %}</div>
+      <li{% if project.icon %} class="cracks"{% endif %}>
+        <div class="acorn">{% if project.icon %}{% include nut.svg icon=project.icon %}{% else %}{% include acorn.svg %}{% endif %}</div>
         <div>
           <h3><a href="{{ project.url }}">{{ project.name }}</a></h3>
           <p>{{ project.ja }}</p>
