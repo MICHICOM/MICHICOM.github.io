@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MICHICOM's works | ( /4o4)/ {{ page.title }}</title>
+  <meta name="description" content="{{ site.description }}">
+  <link rel="canonical" href="https://michicom.github.io/">
+  <meta property="og:title" content="MICHICOM's works | ( /4o4)/ {{ page.title }}">
+  <meta property="og:description" content="{{ site.description }}">
+  <meta property="og:url" content="https://michicom.github.io/">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/nut.css">
+</head>
+<body>
+  <!-- Looks like a web server's plain error page, whose line is the ground here -->
+  <header class="above">
+    <h1 lang="en"><span class="face" aria-hidden="true">( /4o4)/</span> <span class="title">{{ page.title }}</span></h1>
+    <p class="owner" lang="en">MICHICOM's works</p>
+    <div class="acorn found">{% include acorn.svg %}</div>
+  </header>
+
+  <main class="below">
+    <p class="server" lang="en">squirrel/1.0</p>
+    <h2>見つかった木の実 <span lang="en">Nuts found so far</span></h2>
+    <ul>
+      {% for project in site.data.projects %}
+      <li>
+        <div class="acorn">{% include acorn.svg %}</div>
+        <div>
+          <h3><a href="{{ project.url }}">{{ project.name }}</a></h3>
+          <p>{{ project.ja }}</p>
+          <p lang="en">{{ project.en }}</p>
+          {% if project.source %}<p><a class="source" href="{{ project.source }}">ソースコード / Source</a></p>{% endif %}
+        </div>
+      </li>
+      {% endfor %}
+      <li class="buried">
+        <div class="acorn">{% include acorn.svg %}</div>
+        <div>
+          <p>ほかの木の実は、まだ土の中です。</p>
+          <p lang="en">More are still buried.</p>
+        </div>
+      </li>
+    </ul>
+    <footer>
+      <p>{{ site.title }}: {{ site.description }}</p>
+      <p><a href="https://github.com/MICHICOM">GitHub</a></p>
+    </footer>
+  </main>
+</body>
+</html>
