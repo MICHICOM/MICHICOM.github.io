@@ -179,3 +179,50 @@ a:focus-visible {
 @media (prefers-reduced-motion: reduce) {
   .found { animation: none; }
 }
+
+/* Missing pages (404.html) */
+.trees {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  gap: clamp(0.5rem, 5vw, 4rem);
+  margin: 1.5rem auto -3px; /* on the ground */
+}
+
+.oak {
+  display: block;
+  width: 34%;
+  max-width: 210px;
+  transform-origin: 50% 100%;
+  animation: grow 0.9s cubic-bezier(0.2, 0.9, 0.3, 1.15) both;
+}
+
+.oak:first-child {
+  width: 20%;
+  max-width: 115px;
+  animation-delay: 0.35s;
+}
+
+.oak:last-child {
+  width: 24%;
+  max-width: 140px;
+  animation-delay: 0.2s;
+}
+
+@keyframes grow {
+  from { transform: scale(0.3, 0); }
+}
+
+.lost {
+  padding-top: 1.75rem;
+  text-align: center;
+  text-wrap: balance;
+}
+
+.lost p + p {
+  margin-top: 0.5rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .oak { animation: none; }
+}

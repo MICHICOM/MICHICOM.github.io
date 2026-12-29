@@ -10,17 +10,22 @@ permalink: /404.html
   <title>404 Not Found</title>
   <meta name="robots" content="noindex">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <style>
-    body { margin: 0; padding: 1rem; background: #fff; color: #000; font-family: "Times New Roman", Times, "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", serif; line-height: 1.75; text-align: center; }
-    h1 { font-size: 2rem; }
-    p { margin: 1rem 0; }
-    a { color: #0000ee; }
-  </style>
+  <link rel="stylesheet" href="/nut.css">
 </head>
 <body>
-  <h1 lang="en">404 Not Found</h1>
-  <hr>
-  <p><a href="/">ちょっとしたものが欲しい人はこちら→</a></p>
-  <p lang="en"><a href="/">Want a little something? This way →</a></p>
+  <!-- The ground of the homepage (_layouts/nut.html), with the oaks its nuts come from -->
+  <header class="above">
+    <h1 lang="en">404 Not Found</h1>
+    <div class="trees" aria-hidden="true">
+      {% include oak.svg %}
+      {% include oak.svg %}
+      {% include oak.svg %}
+    </div>
+  </header>
+
+  <main class="below lost">
+    <p><a href="/">ちょっとしたものが欲しい人はこちら&#8288;→</a></p>
+    <p lang="en"><a href="/">Want a little something? This way →</a></p>
+  </main>
 </body>
 </html>
