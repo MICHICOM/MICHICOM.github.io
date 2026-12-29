@@ -1,0 +1,180 @@
+:root {
+  --paper: #fff;
+  --ink: #000;
+  --soil: #35261b;
+  --soil-text: #f3e6d3;
+  --soil-muted: #c3ab8d;
+  --link: #ffc36b;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background: var(--soil);
+  color: var(--soil-text);
+  font-family: system-ui, -apple-system, "Hiragino Sans", "Yu Gothic UI", "Noto Sans JP", sans-serif;
+  line-height: 1.75;
+}
+
+/* Above the ground: the error page */
+.above {
+  padding: clamp(3rem, 14vh, 8rem) 1.25rem 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Times New Roman", Times, "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", serif;
+  text-align: center;
+  border-bottom: 3px solid #17100b;
+}
+
+.above h1 {
+  margin-bottom: 1.25rem;
+  font-size: clamp(2.4rem, 9vw, 4.5rem);
+  line-height: 1.15;
+}
+
+.above p {
+  text-wrap: balance;
+  word-break: auto-phrase; /* no line breaks inside of Japanese phrases, where supported */
+}
+
+.above a {
+  color: #0000ee;
+}
+
+/* Acorns */
+.acorn svg {
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+
+.acorn-stem { stroke: #5b3719; }
+.acorn-body { fill: #c98540; }
+.acorn-shine { stroke: #e9b777; }
+.acorn-cap { fill: #7c4c25; }
+.acorn-scales { stroke: #5b3719; }
+
+.found {
+  width: 84px;
+  margin: 2.5rem auto -9px; /* the tip sticks in the ground */
+  transform-origin: 50% 100%;
+  animation: land 0.9s cubic-bezier(0.3, 0, 0.7, 1) both;
+}
+
+@keyframes land {
+  0% { transform: translateY(-60vh) rotate(-30deg); }
+  50% { transform: translateY(0) rotate(0); }
+  64% { transform: rotate(13deg); }
+  78% { transform: rotate(-8deg); }
+  90% { transform: rotate(4deg); }
+  100% { transform: rotate(0); }
+}
+
+/* Below the ground: what has been found */
+.below {
+  flex: 1;
+  width: 100%;
+  max-width: 660px;
+  margin: 0 auto;
+  padding: 0.75rem 1.25rem 3rem;
+}
+
+.server {
+  color: var(--soil-muted);
+  font-family: "Times New Roman", Times, serif;
+  text-align: center;
+}
+
+.below h2 {
+  margin: 3rem 0 1.75rem;
+  font-size: 1.35rem;
+  line-height: 1.4;
+}
+
+.below h2 span {
+  margin-left: 0.4em;
+  color: var(--soil-muted);
+  font-size: 0.95rem;
+  font-weight: 400;
+}
+
+.below ul {
+  padding: 0;
+  list-style: none;
+}
+
+.below li {
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr);
+  gap: 1.4rem;
+  margin-bottom: 2.5rem;
+}
+
+.below li .acorn {
+  padding-top: 0.3rem;
+}
+
+/* Lighter, to stand out from the soil */
+.below .acorn-cap { fill: #96602f; }
+.below .acorn-stem { stroke: #96602f; }
+
+.below li:nth-child(odd) .acorn svg { transform: rotate(-16deg); }
+.below li:nth-child(even) .acorn svg { transform: rotate(14deg); }
+
+.below h3 {
+  font-size: 1.5rem;
+  line-height: 1.35;
+}
+
+.below a {
+  color: var(--link);
+}
+
+.below [lang="en"] {
+  color: var(--soil-muted);
+}
+
+.below li p {
+  margin-top: 0.35rem;
+}
+
+.source {
+  font-size: 0.9rem;
+}
+
+.buried {
+  color: var(--soil-muted);
+}
+
+.buried .acorn path {
+  fill: none;
+  stroke: #8d7455;
+  stroke-width: 2.5;
+  stroke-dasharray: 5 5;
+}
+
+.buried .acorn .acorn-shine,
+.buried .acorn .acorn-scales {
+  stroke: none;
+}
+
+footer {
+  margin-top: 4rem;
+  color: var(--soil-muted);
+  font-size: 0.9rem;
+}
+
+a:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .found { animation: none; }
+}

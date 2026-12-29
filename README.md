@@ -1,9 +1,7 @@
 # MICHICOM.github.io
 
-## [SuguAnki](https://michicom.github.io/SuguAnki/)
+https://michicom.github.io/ のトップページです。サーバーの404ページのパロディ（404 Nut Found）で、見つかった「木の実」として作品を並べています。
 
-単語を入れるだけで、AIが意味・コアイメージ・語源・例文の入った単語カードを作るアプリです。できたカードは、そのままアプリの中で復習できます。WindowsとAndroidでは、Ankiにも登録できます。
-
-*Create vocabulary cards with AI and review them, on iPhone, iPad, Android, and Windows.*
-
-[SuguAnkiを開く](https://michicom.github.io/SuguAnki/) ・ [ソースコード（GitHub）](https://github.com/MICHICOM/SuguAnki)
+- **作品を追加する:** `_data/projects.yml` に1件足します。mainに入ると、ページに反映されます。
+- **文章を変える:** トップページは `index.html`、存在しないページを開いたときの表示（404 Chotto Found）は `404.html` にあります。
+- **見た目を変える:** `_layouts/nut.html` と `nut.css` です。
