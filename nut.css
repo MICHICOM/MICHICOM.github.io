@@ -38,6 +38,16 @@ body {
   line-height: 1.15;
 }
 
+/* On narrow screens, the line breaks between the two */
+.face,
+.title {
+  display: inline-block;
+}
+
+.above .owner {
+  font-size: 1.35rem;
+}
+
 .above p {
   text-wrap: balance;
   word-break: auto-phrase; /* no line breaks inside of Japanese phrases, where supported */

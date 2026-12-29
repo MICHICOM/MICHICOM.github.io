@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{{ page.code }} {{ page.title }} | {{ site.title }}</title>
+  <title>{% unless page.noindex %}MICHICOM's works | {% endunless %}( /4o4)/ {{ page.title }}</title>
   <meta name="description" content="{{ site.description }}">
   {% if page.noindex %}<meta name="robots" content="noindex">{% else %}<link rel="canonical" href="https://michicom.github.io/">
-  <meta property="og:title" content="{{ page.code }} {{ page.title }} | {{ site.title }}">
+  <meta property="og:title" content="MICHICOM's works | ( /4o4)/ {{ page.title }}">
   <meta property="og:description" content="{{ site.description }}">
   <meta property="og:url" content="https://michicom.github.io/">
   <meta property="og:type" content="website">{% endif %}
@@ -16,10 +16,11 @@
 <body>
   <!-- Looks like a web server's plain error page, whose line is the ground here -->
   <header class="above">
-    <h1>{{ page.code }} {{ page.title }}</h1>
-    <p>{{ page.ja }}</p>
+    <h1 lang="en"><span class="face" aria-hidden="true">( /4o4)/</span> <span class="title">{{ page.title }}</span></h1>
+    {% if page.ja %}<p>{{ page.ja }}</p>
     <p lang="en">{{ page.en }}</p>
-    {% if page.home_link %}<p><a href="/">トップページへ / Home</a></p>{% endif %}
+    <p><a href="/">MICHICOM's works</a></p>
+    {% else %}<p class="owner" lang="en">MICHICOM's works</p>{% endif %}
     <div class="acorn found">{% include acorn.svg %}</div>
   </header>
 
