@@ -63,7 +63,7 @@ body {
 
 .found {
   width: 84px;
-  margin: 2.5rem auto -9px; /* the tip sticks in the ground */
+  margin: 3.25rem auto -9px; /* the tip sticks in the ground */
   transform-origin: 50% 100%;
   animation: land 0.9s cubic-bezier(0.3, 0, 0.7, 1) both;
 }
@@ -125,10 +125,28 @@ body {
 .below .acorn-cap { fill: #96602f; }
 .below .acorn-stem { stroke: #96602f; }
 
-.below li:nth-child(odd) .acorn svg { transform: rotate(-16deg); }
-.below li:nth-child(even) .acorn svg { transform: rotate(14deg); }
+.below li:nth-child(odd) { --tilt: -16deg; }
+.below li:nth-child(even) { --tilt: 14deg; }
 
-/* Pointing at a project cracks its nut, and the project's icon looks out */
+/* Upright and a little larger while open */
+.below .acorn svg {
+  transform: rotate(calc(var(--tilt) * (1 - var(--open, 0)))) scale(calc(1 + 0.15 * var(--open, 0)));
+}
+
+/* Pointing at a project or tapping its nut cracks it, and an icon looks out */
+.cracks { --open: 0; }
+.cracks.open { --open: 1; }
+.cracks:has(:focus-visible) { --open: 1; }
+
+@media (hover: hover) {
+  .cracks:hover { --open: 1; }
+}
+
+.cracks .acorn {
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+
 .cracks .acorn svg,
 .cracks .acorn svg * {
   pointer-events: none; /* the moving pieces don't change what is pointed at */
@@ -142,7 +160,7 @@ body {
 }
 
 .kernel {
-  transform: translateY(16px) scale(0.3);
+  transform: translateY(calc(16px - 19px * var(--open))) scale(calc(0.3 + 0.7 * var(--open)));
   transform-origin: 32px 31px;
 }
 
@@ -152,18 +170,18 @@ body {
 
 .shell-left,
 .shell-right {
+  transform: rotate(calc(-38deg * var(--open)));
   transform-origin: 32px 74px;
 }
 
-.shell-cap {
-  transform-origin: 32px 25px;
+.shell-right {
+  transform: rotate(calc(38deg * var(--open)));
 }
 
-.below .cracks:is(:hover, :has(:focus-visible)) .acorn svg { transform: scale(1.15); }
-.cracks:is(:hover, :has(:focus-visible)) .kernel { transform: translateY(-3px); }
-.cracks:is(:hover, :has(:focus-visible)) .shell-left { transform: rotate(-38deg); }
-.cracks:is(:hover, :has(:focus-visible)) .shell-right { transform: rotate(38deg); }
-.cracks:is(:hover, :has(:focus-visible)) .shell-cap { transform: translate(5px, -30px) rotate(14deg); }
+.shell-cap {
+  transform: translate(calc(5px * var(--open)), calc(-30px * var(--open))) rotate(calc(14deg * var(--open)));
+  transform-origin: 32px 25px;
+}
 
 .below h3 {
   font-size: 1.5rem;
