@@ -18,7 +18,7 @@
   <header class="above">
     <h1 lang="en"><span class="face" aria-hidden="true">( /4o4)/</span> <span class="title">{{ page.title }}</span></h1>
     <p class="owner" lang="en">MICHICOM's works</p>
-    <div class="acorn found">{% include acorn.svg %}</div>
+    <div class="found cracks"><div class="acorn">{% include nut.svg icon="https://avatars.githubusercontent.com/u/105633378?v=4&amp;s=200" %}</div></div>
   </header>
 
   <main class="below">
@@ -26,8 +26,8 @@
     <h2>見つかった木の実 <span lang="en">Nuts found so far</span></h2>
     <ul>
       {% for project in site.data.projects %}
-      <li>
-        <div class="acorn">{% include acorn.svg %}</div>
+      <li{% if project.icon %} class="cracks"{% endif %}>
+        <div class="acorn">{% if project.icon %}{% include nut.svg icon=project.icon %}{% else %}{% include acorn.svg %}{% endif %}</div>
         <div>
           <h3><a href="{{ project.url }}">{{ project.name }}</a></h3>
           <p>{{ project.ja }}</p>
@@ -49,5 +49,15 @@
       <p><a href="https://github.com/MICHICOM">GitHub</a></p>
     </footer>
   </main>
+
+  <script>
+    // Touch screens can't point at a nut, so tapping one cracks and closes it
+    document.querySelectorAll('.cracks .acorn').forEach((nut) => {
+      nut.addEventListener('click', (event) => {
+        const mouse = event.pointerType ? event.pointerType === 'mouse' : matchMedia('(hover: hover)').matches;
+        if (!mouse) nut.closest('.cracks').classList.toggle('open');
+      });
+    });
+  </script>
 </body>
 </html>
