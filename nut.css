@@ -44,17 +44,8 @@ body {
   display: inline-block;
 }
 
-.above .owner {
+.owner {
   font-size: 1.35rem;
-}
-
-.above p {
-  text-wrap: balance;
-  word-break: auto-phrase; /* no line breaks inside of Japanese phrases, where supported */
-}
-
-.above a {
-  color: #0000ee;
 }
 
 /* Acorns */
